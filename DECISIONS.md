@@ -12,4 +12,6 @@ For M1, adopt the skill's layer budget, no fixed background attachment, performa
 
 Chose GitHub Pages with Actions over another static host. The deployment workflow runs on main and the current working branch, and Vite uses a relative base so assets resolve under the project path. The GitHub integration received HTTP 403 trying to enable Pages through the API; the deployment workflow failed at configure-pages because Pages is disabled. An administrator must enable it in repository settings.
 
+On retry, Pages was enabled, but the github-pages environment only allows main to deploy. Adding the current branch through the API returned HTTP 403; administrator action is required. No branch restrictions were bypassed.
+
 The Vite dev server allows `.e2b.app` preview hosts for the sandbox; this does not configure production hosting.
