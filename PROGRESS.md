@@ -1,11 +1,9 @@
 # Progress
 
-One line per milestone: what works, what is stubbed, what is next.
-
-- M0 (in progress): skeleton + deploy. Page shows "Shipfolio". Next: push, enable Pages, verify URL.
+- M0 — in progress: TypeScript/Vite skeleton builds; CI passed on the first commit. Pages is not enabled and deployment failed; the live URL is unverified. No hall exists yet.
 
 ## Next session — first three actions
 
-1. Confirm the deployed URL loads and shows Shipfolio.
-2. Confirm CI is green on the pushed commit.
-3. Wait for go-ahead before starting M1.
+1. After Kryais enables Pages with GitHub Actions as the source, check Pages settings and rerun the deployment workflow on the current branch.
+2. Verify the deployed URL over the network and confirm the heading renders; check CI on the final commit.
+3. Report M0 and wait for explicit go-ahead before starting M1.

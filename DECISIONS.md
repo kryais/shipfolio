@@ -1,11 +1,15 @@
 # Decisions
 
-Dated log of assumptions and deviations from the brief or the skill.
-
 ## 2026-12-01 — Skill install
 
-`npx -y skills add Intense-Visions/harness-engineering --skill design-parallax-scroll --agent claude-code` did not install: every skill in that repo is skipped by the CLI for missing `name`/`description` frontmatter. Fell back to reading `SKILL.md` directly from `raw.githubusercontent.com`, as the brief allows. Read in full (3 chunks) before writing code. Node is v22.22.3, so the Node 20 `fs/promises`/`glob` crash does not apply.
+The requested skills CLI did not install the skill; it skipped the repository's skills for missing frontmatter. Read the complete skill directly from its raw URL instead. Node was v22.22.3.
+
+## 2026-12-01 — Skill versus corridor
+
+For M1, adopt the skill's layer budget, no fixed background attachment, performance profiling, reduced-motion requirements, and eager loading for the first three parallax images as specified in the brief. Override its scroll-timeline recommendation because reciprocal projection and its cap need per-frame calculation. Keep the perspective rate differential, omit Intersection Observer reveals, and use a spatial narrative rather than hero/features/CTA. These are design decisions, not implemented or measured yet.
 
 ## 2026-12-01 — M0 deploy target
 
-GitHub Pages with Actions source. `deploy.yml` triggers on `main` and `arena/*` so the M0 branch deploys without waiting for a merge to `main`. Vite `base: './'` so the build works under `https://kryais.github.io/shipfolio/` and under any preview host.
+Chose GitHub Pages with Actions over another static host. The deployment workflow runs on main and the current working branch, and Vite uses a relative base so assets resolve under the project path. The GitHub integration received HTTP 403 trying to enable Pages through the API; the deployment workflow failed at configure-pages because Pages is disabled. An administrator must enable it in repository settings.
+
+The Vite dev server allows `.e2b.app` preview hosts for the sandbox; this does not configure production hosting.

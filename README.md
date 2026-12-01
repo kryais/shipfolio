@@ -18,3 +18,7 @@ npm run dev
 ```sh
 npm run build
 ```
+
+## Credits
+
+Built by Kryais. Licensed under the MIT License.
